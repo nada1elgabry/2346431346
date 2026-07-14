@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- ATHEER · أثير — Luxury Jewelry Store Prototype · Developed by TrustTry (تم تطويره بواسطة TrustTry) -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>أثير ATHEER — مجوهرات فاخرة… بسعر غير متوقع</title>
+<meta name="description" content="أثير — تفاصيل تصنع الأثر. مجوهرات فاخرة بتصاميم خالدة وجودة استثنائية… بسعر غير متوقع.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="preloader"><img class="pre-logo" src="assets/img/logom.png" alt=""><div class="pre-mark">ATHEER</div><div class="pre-sub">أثــيــر</div><div class="pre-line"><i></i></div></div>
+<div id="progress"></div>
+
+
+<div id="topbar"></div>
+
+<header id="hd">
+  <div class="container">
+    <div class="hd-top">
+      <div class="hd-icons">
+        <button id="burger" class="icon-btn" onclick="UI.mobNav(true)" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <button class="icon-btn" onclick="UI.drawer(true)" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 7h12l1.2 13H4.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><i class="bd" id="cartBd">0</i></button>
+        <button class="icon-btn" onclick="go('#/wishlist')" aria-label="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><i class="bd" id="wishBd">0</i></button>
+        <button class="icon-btn" onclick="go('#/account')" aria-label="حسابي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></button>
+      </div>
+      <a class="logo" href="#/home" id="logoBox"></a>
+      <div class="hd-search" onclick="UI.search(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>ابحثي عن منتج…</span></div>
+    </div>
+    <nav id="mainnav"></nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer id="siteFooter"></footer>
+
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="للأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 15 7-7 7 7"/></svg></button>
+<a id="waFab" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.7 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg><span>تحدثي معنا</span></a>
+
+<div class="ovl" id="ovl" onclick="UI.closeAll()"></div>
+
+<div id="searchOv">
+  <button class="icon-btn s-close" onclick="UI.search(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="s-in">
+    <div class="s-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="sInput" placeholder="ابحثي عن قطعتك المفضلة…" oninput="UI.liveSearch(this.value)"></div>
+    <div id="sBody"></div>
+  </div>
+</div>
+
+<aside id="cartDrawer">
+  <div class="dr-h"><b>سلة التسوق <span id="drCount" style="color:var(--gold2)"></span></b><button class="icon-btn" onclick="UI.drawer(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-f" id="drFoot"></div>
+</aside>
+
+<aside class="mob-nav" id="mobNav">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><b style="font-size:17px">القائمة</b><button class="icon-btn" onclick="UI.mobNav(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div id="mobNavLinks"></div>
+</aside>
+
+<div class="modal" id="qvModal"><div class="m-card" id="qvCard"></div></div>
+<div id="toasts"></div>
+
+<div id="admin">
+  <aside class="ad-side" id="adSide">
+    <div class="ad-logo"><b>ATHEER</b><span>لوحة تحكم المتجر</span></div>
+    <div class="ad-nav" id="adNav"></div>
+    <div class="ad-ft">تم التطوير بواسطة <b>TrustTry</b> ✦<br>نسخة تجريبية Prototype</div>
+  </aside>
+  <section class="ad-main" id="adMain"></section>
+</div>
+
+<script src="js/images.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
